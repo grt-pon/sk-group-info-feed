@@ -147,6 +147,10 @@
   .tutorial-back { background: #ececef; color: #555; }
   .tutorial-back:disabled { visibility: hidden; }
   .tutorial-next { background: var(--accent); color: white; }
+  .tutorial-next:disabled { background: #ddd; color: #999; }
+  .changelog-box { max-width: 520px; }
+  .changelog-subhead { font-size: 12px; color: #999; margin: -8px 0 4px; }
+  .changelog-divider { font-size: 12px; font-weight: 700; color: #777; margin: 18px 0 8px; padding-top: 14px; border-top: 1px solid #eee; }
 
   .region-block { display: flex; flex-direction: column; gap: 8px; }
   .region-list { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -195,35 +199,31 @@
       <div class="region-list" id="regionList"></div>
     </div>
     <div class="sidebar-footer">
+      <button class="sidebar-footer-btn" id="priceChartFab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+        相場推移
+      </button>
       <button class="sidebar-footer-btn" id="helpFab">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.5 2.3c-.9.5-1.5 1-1.5 2"/><circle cx="12" cy="16.8" r="0.6" fill="currentColor" stroke="none"/></svg>
         使い方
       </button>
-      <button class="sidebar-footer-btn" id="whatsNewFab">
+      <button class="sidebar-footer-btn" id="accessReportFab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>
+        アクセスレポート
+      </button>
+      <button class="sidebar-footer-btn" id="changelogFab">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.6.55 1 1.3 1 2.1V15h6v-.4c0-.8.4-1.55 1-2.1A6 6 0 0 0 12 2z"/></svg>
-        新機能
+        新機能・更新履歴
+      </button>
+      <button class="sidebar-footer-btn" id="analysisFab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        分析レポート
       </button>
       <!-- 一旦非表示。仕組み自体(モーダル・バックエンド)は残しているので、表示を戻す場合は
            このコメントと直後のbuttonタグの hidden クラスを外すだけでよい。 -->
       <button class="sidebar-footer-btn hidden" id="feedbackFab">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-1l-4.5 1 1-4.5a8.38 8.38 0 0 1-1-4A8.38 8.38 0 0 1 12.5 3a8.5 8.5 0 0 1 8.5 8.5z"/></svg>
         フィードバック
-      </button>
-      <button class="sidebar-footer-btn" id="changelogFab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
-        更新履歴
-      </button>
-      <button class="sidebar-footer-btn" id="analysisFab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
-        分析レポート
-      </button>
-      <button class="sidebar-footer-btn" id="priceChartFab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
-        相場推移
-      </button>
-      <button class="sidebar-footer-btn" id="accessReportFab">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>
-        アクセスレポート
       </button>
     </div>
   </div>
@@ -301,12 +301,13 @@
   </div>
 </div>
 
-<div class="modal-overlay hidden" id="whatsNewOverlay">
-  <div class="modal-box tutorial-box">
-    <button class="modal-close" id="whatsNewClose" aria-label="閉じる">
+<div class="modal-overlay hidden" id="changelogOverlay">
+  <div class="modal-box tutorial-box changelog-box">
+    <button class="modal-close" id="changelogClose" aria-label="閉じる">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
-    <h3>新機能</h3>
+    <h3>新機能・更新履歴</h3>
+    <p class="changelog-subhead">直近の主な新機能をハイライトで紹介しています。細かい修正まで含めたすべての更新は、下の「更新履歴(すべて)」からご覧いただけます。</p>
     <div class="tutorial-image" id="whatsNewImage"></div>
     <div class="whatsnew-date" id="whatsNewDate"></div>
     <div class="tutorial-caption" id="whatsNewCaption"></div>
@@ -315,15 +316,7 @@
       <button class="tutorial-back" id="whatsNewBack">← 戻る</button>
       <button class="tutorial-next" id="whatsNewNext">次へ →</button>
     </div>
-  </div>
-</div>
-
-<div class="modal-overlay hidden" id="changelogOverlay">
-  <div class="modal-box">
-    <button class="modal-close" id="changelogClose" aria-label="閉じる">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <h3>更新履歴</h3>
+    <div class="changelog-divider">更新履歴(すべて)</div>
     <div id="changelogList"></div>
   </div>
 </div>
@@ -720,7 +713,6 @@ document.addEventListener("keydown", (e) => {
   closeDetail();
   document.getElementById("feedbackOverlay").classList.add("hidden");
   document.getElementById("tutorialOverlay").classList.add("hidden");
-  document.getElementById("whatsNewOverlay").classList.add("hidden");
   document.getElementById("changelogOverlay").classList.add("hidden");
   document.getElementById("analysisOverlay").classList.add("hidden");
   document.getElementById("priceChartOverlay").classList.add("hidden");
@@ -1070,27 +1062,23 @@ function renderWhatsNewStep() {
     `<span class="tutorial-dot ${i === whatsNewStep ? "active" : ""}"></span>`
   ).join("");
   document.getElementById("whatsNewBack").disabled = whatsNewStep === 0;
-  document.getElementById("whatsNewNext").textContent = whatsNewStep === whatsNewItems.length - 1 ? "閉じる" : "次へ →";
+  document.getElementById("whatsNewNext").disabled = whatsNewStep === whatsNewItems.length - 1;
+  document.getElementById("whatsNewNext").textContent = "次へ →";
 }
 
-const whatsNewOverlay = document.getElementById("whatsNewOverlay");
 let whatsNewStep = 0;
 let whatsNewItems = [];
-document.getElementById("whatsNewFab").addEventListener("click", () => {
+function openWhatsNewSection() {
   const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
   whatsNewItems = WHATS_NEW.filter((item) => new Date(item.date).getTime() >= cutoff);
   whatsNewStep = 0;
   renderWhatsNewStep();
-  whatsNewOverlay.classList.remove("hidden");
-});
-document.getElementById("whatsNewClose").addEventListener("click", () => whatsNewOverlay.classList.add("hidden"));
-whatsNewOverlay.addEventListener("click", (e) => { if (e.target === whatsNewOverlay) whatsNewOverlay.classList.add("hidden"); });
+}
 document.getElementById("whatsNewBack").addEventListener("click", () => {
   if (whatsNewStep > 0) { whatsNewStep--; renderWhatsNewStep(); }
 });
 document.getElementById("whatsNewNext").addEventListener("click", () => {
   if (whatsNewStep < whatsNewItems.length - 1) { whatsNewStep++; renderWhatsNewStep(); }
-  else whatsNewOverlay.classList.add("hidden");
 });
 
 // --- 更新履歴 ---
@@ -1163,6 +1151,7 @@ function renderChangelog() {
 
 const changelogOverlay = document.getElementById("changelogOverlay");
 document.getElementById("changelogFab").addEventListener("click", () => {
+  openWhatsNewSection();
   renderChangelog();
   changelogOverlay.classList.remove("hidden");
 });
