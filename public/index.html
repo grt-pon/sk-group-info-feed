@@ -1285,8 +1285,11 @@ function sparkline(series) {
   // x軸ラベルは詰まりすぎないよう、点数が多い場合は間引く(最大6つ程度)。
   const labelEvery = Math.max(1, Math.ceil(series.length / 6));
 
+  // 見た目上の点(半径3.5)はそのままに、カーソルを合わせやすいよう
+  // 透明な大きめの当たり判定(半径10)を重ねて、その方に<title>を持たせる。
   const circles = coords.map((c, i) => `
-    <circle cx="${c.x}" cy="${c.y}" r="3.5" fill="#4642A0" stroke="white" stroke-width="1.5">
+    <circle cx="${c.x}" cy="${c.y}" r="3.5" fill="#4642A0" stroke="white" stroke-width="1.5"/>
+    <circle cx="${c.x}" cy="${c.y}" r="10" fill="transparent" style="cursor:pointer;">
       <title>${escapeHtml(formatMonth(c.p.priceDate))}: ${formatPrice(c.p.price)}${escapeHtml(c.p.unit || "")}</title>
     </circle>`).join("");
 
