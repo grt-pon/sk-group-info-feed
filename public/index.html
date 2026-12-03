@@ -1022,6 +1022,12 @@ document.getElementById("tutorialNext").addEventListener("click", () => {
 // 新機能を追加するたびに、載せる場合はここへ先頭に追記していく(ユーザーへの確認後に追加する運用)。
 const WHATS_NEW = [
   {
+    date: "2026-12-03",
+    title: "法改正の監視範囲を拡大",
+    svg: `<svg width="200" height="110" viewBox="0 0 200 110"><rect x="10" y="10" width="180" height="90" rx="8" fill="white" stroke="#e6e6e8"/><circle cx="36" cy="30" r="8" fill="rgba(70,66,160,0.12)" stroke="#4642A0"/><text x="36" y="34" font-size="10" fill="#4642A0" text-anchor="middle">✓</text><text x="52" y="34" font-size="10" fill="#333">廃棄物処理法</text><circle cx="36" cy="50" r="8" fill="rgba(70,66,160,0.12)" stroke="#4642A0"/><text x="36" y="54" font-size="10" fill="#4642A0" text-anchor="middle">✓</text><text x="52" y="54" font-size="10" fill="#333">道路交通法 ほか6法令</text><circle cx="36" cy="70" r="8" fill="rgba(70,66,160,0.12)" stroke="#4642A0"/><text x="36" y="74" font-size="10" fill="#4642A0" text-anchor="middle">✓</text><text x="52" y="74" font-size="10" fill="#333">労働安全衛生法 等</text><text x="100" y="94" font-size="9" fill="#999" text-anchor="middle">監視対象10法令 すべてを毎日チェック</text></svg>`,
+    caption: "これまで検索キーワードを設定していたのは監視対象10法令のうち4法令のみで、残り6法令(容器包装リサイクル法・計量法・個人情報保護法・道路運送車両法・道路交通法・労働安全衛生法・循環型社会形成推進基本法)は他の記事経由で偶然拾われるのを待つ状態でした。今回、監視対象の全10法令について毎日キーワード検索するようにし、法改正情報をより確実に拾えるようにしました。"
+  },
+  {
     date: "2026-12-02",
     title: "相場推移グラフが見やすくなりました",
     svg: `<svg width="200" height="110" viewBox="0 0 200 110"><line x1="30" y1="14" x2="30" y2="86" stroke="#e6e6e8"/><line x1="30" y1="86" x2="190" y2="86" stroke="#e6e6e8"/><polyline points="30,70 65,55 100,60 135,35 170,42" fill="none" stroke="#4642A0" stroke-width="2.5"/><circle cx="135" cy="35" r="4" fill="#4642A0" stroke="white" stroke-width="1.5"/><rect x="118" y="10" width="60" height="18" rx="5" fill="#333"/><text x="148" y="23" font-size="10" fill="white" text-anchor="middle">2026/09: 68円</text><text x="24" y="18" font-size="9" fill="#999" text-anchor="end">80円</text><text x="24" y="90" font-size="9" fill="#999" text-anchor="end">40円</text></svg>`,
