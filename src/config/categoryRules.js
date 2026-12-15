@@ -105,6 +105,9 @@ const LOW_QUALITY_URL_PATTERNS = [
   "mordorintelligence.com",
   "fortunebusinessinsights.com",
   "procurementresource.com",
+  // 三井物産の事例紹介ページ(恒久的な解説記事で、公開日の記載がなくニュースではないが、
+  // 具体的な数値が書かれているためAIの除外判定だけでは防ぎきれなかった。URLパターンで確実に除外する)
+  "mitsui.com/solution/contents/solutions/",
   // 営業ノウハウ系ブログ等、実質的には自社サービスへの集客を目的とした企業向けコンテンツマーケティング
   // (ニュースではなく「値上げ交渉の進め方」のようなノウハウ記事)
   "eigyo-shindan.com",

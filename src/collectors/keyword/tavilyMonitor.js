@@ -94,8 +94,15 @@ export async function collectByKeywordWatch() {
       }
       // 1件の処理失敗で以降の全件を巻き込んで取りこぼさないよう、1件ごとにtry/catchで囲む。
       try {
-        // Tavilyが公開日を返さないことが多いため、リンク先ページ自体のmeta情報からも探す。
-        const publishedAt = article.publishedDate || (await fetchPublishedDate(article.url));
+        // ページ自体のmeta情報(article:published_time等)のみを公開日として採用する。
+        // 以前はTavily自身が返すpublishedDateにもフォールバックしていたが、ページに公開日の
+        // 記載がない場合(企業サイトの恒久的な解説ページ等)、Tavilyは取得日(≒検索を実行した日)を
+        // そのまま返すことがあり、実行するたびに日付がずれて同じ記事が重複排除をすり抜けて
+        // 再取り込みされる原因になった(実例: mitsui.comの事例紹介ページが、実行するたびに
+        // 新しい記事として再取り込みされていた)。ページ自身に信頼できる日付がない場合は
+        // publishedAtをnullのままにする(フロント側は「日付不明」として表示するため問題ない。
+        // nullはnull同士で一致するため、重複判定も正しく機能する)。
+        const publishedAt = (await fetchPublishedDate(article.url)) || null;
         const result = await ingestItem({
           title: article.title,
           rawText: article.content,
